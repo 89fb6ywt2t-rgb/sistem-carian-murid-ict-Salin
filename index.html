@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Carian Murid ICT</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: Arial, sans-serif; background: #eef3f9; color: #172033;
+    }
+    .container {
+      width: 100%; max-width: 520px; background: #fff; padding: 30px;
+      border-radius: 22px; box-shadow: 0 12px 35px rgba(20, 45, 90, .12);
+    }
+    h1 { margin: 0 0 14px; color: #2056ad; font-size: clamp(28px, 6vw, 38px); line-height: 1.2; }
+    p { font-size: 17px; line-height: 1.5; margin: 0 0 24px; }
+    label { display: block; font-weight: 700; margin-bottom: 8px; }
+    input {
+      width: 100%; padding: 15px; font-size: 16px; border: 1px solid #d8deea;
+      border-radius: 10px; margin-bottom: 14px;
+    }
+    input:focus { outline: 2px solid #8eb8ff; border-color: #2056ad; }
+    button {
+      width: 100%; padding: 15px; border: 0; border-radius: 10px;
+      background: #2056ad; color: white; font-size: 16px; cursor: pointer;
+    }
+    button:hover { background: #17458f; }
+    #hasil { margin-top: 22px; padding: 15px; border-radius: 10px; background: #e8f0ff; font-size: 17px; line-height: 1.5; }
+    #hasil:empty { display: none; }
+    .nota { color: #5c6678; font-size: 13px; margin-top: 18px; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Sistem Carian Murid ICT</h1>
+    <p>Masukkan nama untuk mencari kelas murid.</p>
+    <form id="borangCarian">
+      <label for="nama">Nama murid</label>
+      <input id="nama" type="text" placeholder="Taip nama murid" autocomplete="off" required>
+      <button type="submit">Cari Nama</button>
+    </form>
+    <div id="hasil" role="status" aria-live="polite"></div>
+    <p class="nota">Sistem carian murid ICT</p>
+  </main>
+  <script>
+    // Contoh data murid. Tambah atau ubah nama dan kelas mengikut keperluan.
+    const murid = [
+      { nama: "Kavin S", kelas: "ICT-1" },
+      { nama: "Suren", kelas: "ICT-1" },
+      { nama: "Jiji", kelas: "ICT-1" },
+      { nama: "Sivaa", kelas: "ICT-1" }
+    ];
+
+    document.getElementById("borangCarian").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const carian = document.getElementById("nama").value.trim().toLocaleLowerCase("ms");
+      const hasil = document.getElementById("hasil");
+      if (!carian) {
+        hasil.textContent = "Sila masukkan nama murid.";
+        return;
+      }
+      const jumpa = murid.find(function (orang) {
+        return orang.nama.toLocaleLowerCase("ms") === carian;
+      });
+      if (jumpa) {
+        hasil.textContent = "Nama: " + jumpa.nama + " | Kelas: " + jumpa.kelas;
+      } else {
+        hasil.textContent = "Nama murid tidak dijumpai. Sila semak ejaan nama.";
+      }
+    });
+  </script>
+</body>
+</html>
